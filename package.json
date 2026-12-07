@@ -1,0 +1,14 @@
+{
+  "name": "calcula-brasil-portal",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Portal de guias que liga os três sites de calculadoras.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "servir": "node scripts/servir.mjs",
+    "teste": "node scripts/testar.mjs"
+  }
+}
