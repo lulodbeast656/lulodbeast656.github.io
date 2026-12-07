@@ -56,7 +56,8 @@ try {
     for (const entrada of await readdir(pasta, { withFileTypes: true })) {
       const completo = path.join(pasta, entrada.name);
       if (entrada.isDirectory()) await listar(completo);
-      else if (entrada.name.endsWith('.html')) htmls.push(completo);
+      // Arquivos de verificação do Google (copiados de public/) não são páginas do site.
+      else if (entrada.name.endsWith('.html') && !/^google[0-9a-f]+\.html$/i.test(entrada.name)) htmls.push(completo);
     }
   }
   await listar(dist);
